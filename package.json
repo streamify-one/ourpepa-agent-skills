@@ -1,0 +1,24 @@
+{
+  "name": "@ourpepa/agent-skills",
+  "version": "0.1.0",
+  "description": "Generate Streamable HTTP connection settings for the hosted Pepa MCP service.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pepa-mcp": "./bin/pepa-mcp.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://github.com/streamify-one/ourpepa-agent-skills#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/streamify-one/ourpepa-agent-skills.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "bin/pepa-mcp.js"
+  ]
+}
