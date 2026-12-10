@@ -15,7 +15,7 @@
   <header class="site-header wrap">
     <a class="brand" href="./" aria-label="Pepa Agent Skills 首页"><span class="mark">p.</span> Pepa Agent Skills</a>
     <nav aria-label="主要导航">
-      <a href="#capabilities">产品能力</a>
+      <a href="tools.html">工具目录</a>
       <a href="#setup">接入</a>
       <a href="https://github.com/streamify-one/ourpepa-agent-skills">GitHub ↗</a>
     </nav>
@@ -25,10 +25,10 @@
       <div>
         <p class="eyebrow">Pepa MCP</p>
         <h1 id="hero-title">把 Pepa 推广工具接入你的 AI 客户端</h1>
-        <p class="lead">从筛选创作者、调研热门内容到起草推广方案，让 AI 客户端在你授权的范围内使用 Pepa 的推广工具。</p>
+        <p class="lead">20 个已定义工具，覆盖找创作者、调研热门内容、制作推广方案和查看投放报告。服务开放后，AI 客户端在你授予的范围内调用。</p>
         <div class="actions">
           <a class="button primary" href="#setup">查看安装与配置</a>
-          <a class="button secondary" href="https://www.npmjs.com/package/@ourpepa/agent-skills">在 npm 查看 ↗</a>
+          <a class="button secondary" href="tools.html">浏览 20 个工具</a>
         </div>
         <p class="availability"><span></span> CLI 0.1.0 已发布 · 托管 MCP 服务待开放</p>
       </div>
@@ -51,12 +51,38 @@
       </div>
     </section>
     <section class="wrap section" id="capabilities" aria-labelledby="capabilities-title">
-      <h2 id="capabilities-title">用 Pepa MCP 处理投前工作</h2>
+      <h2 id="capabilities-title">按任务找工具</h2>
       <div class="features">
-        <article><h3>筛选创作者</h3><p>按产品、平台和内容风格搜索适合合作的素人创作者。</p></article>
-        <article><h3>调研热门内容</h3><p>围绕产品和主题查找热门帖子，分析常见开头与拍摄形式。</p></article>
-        <article><h3>起草推广方案</h3><p>结合目标、预算和参考内容生成方案，再回 Pepa 核对细节。</p></article>
+        <a class="feature-link" href="tools.html#account">
+          <h3>账户与任务</h3><p>先核对市场、权限与额度，再查看用量或跟进异步任务。</p><span>3 个工具 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="feature-link" href="tools.html#creators">
+          <h3>找创作者</h3><p>按推广需求筛选库内素人，也可以按关键词找库外候选。</p><span>4 个工具 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="feature-link" href="tools.html#research">
+          <h3>调研热门内容</h3><p>查找热门作品、回看调研记录，也可以拆解国内作品。</p><span>4 个工具 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="feature-link" href="tools.html#brand">
+          <h3>管理品牌与产品资料</h3><p>读取账号已有资料，并把可复用的产品信息保存为档案。</p><span>2 个工具 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="feature-link" href="tools.html#plans">
+          <h3>起草与核对方案</h3><p>生成或续写方案、核对报价，最后回到 Pepa 确认。</p><span>5 个工具 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="feature-link" href="tools.html#campaigns">
+          <h3>跟进投放与效果</h3><p>读取已发起的投放项目、执行进度和作品表现。</p><span>2 个工具 <span aria-hidden="true">↗</span></span>
+        </a>
       </div>
+    </section>
+    <section class="wrap section setup" id="workflow" aria-labelledby="workflow-title">
+      <div>
+        <h2 id="workflow-title">从推广需求到待确认方案</h2>
+        <p>示例任务 · 为一款通勤背包起草推广方案。</p>
+      </div>
+      <ol class="workflow">
+        <li><strong>先确认权限和市场</strong><span>查看账户摘要，然后选用当前市场的平台和工具。</span></li>
+        <li><strong>查候选与内容</strong><span>筛选适合的创作者，调研同类热门作品。查询异步任务可继续跟进结果。</span></li>
+        <li><strong>生成方案并核对报价</strong><span>补齐预算或交付要求，生成方案并到 Pepa 网页确认。</span></li>
+      </ol>
     </section>
     <section class="wrap section setup" id="setup" aria-labelledby="setup-title">
       <div><h2 id="setup-title">安装与配置</h2><p>需要 Node.js 20 或更新版本。选择上方市场后，复制对应命令运行。</p></div>
@@ -70,7 +96,7 @@
           <li>服务开放后，按客户端提示完成 OAuth 授权，或在凭证设置中填写 Pepa API Key。</li>
           <li>调用 <code>pepa_get_account_summary</code>，核对账号和市场。</li>
         </ol>
-        <a href="https://github.com/streamify-one/ourpepa-agent-skills#readme">完整接入文档 ↗</a>
+        <div class="resource-links"><a href="https://github.com/streamify-one/ourpepa-agent-skills#readme">完整接入文档 ↗</a><a href="https://www.npmjs.com/package/@ourpepa/agent-skills">npm 包 ↗</a></div>
       </div>
     </section>
     <section class="wrap section setup" aria-labelledby="faq-title">

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="浏览 Pepa MCP 的 20 个已定义工具，按任务、工具名或权限查找。">
+  <meta name="theme-color" content="#fcf8f3">
+  <link rel="canonical" href="https://streamify-one.github.io/ourpepa-agent-skills/tools.html">
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalog.js" defer></script>
+  <title>工具目录 · Pepa Agent Skills</title>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="Pepa Agent Skills 首页"><span class="mark">p.</span> Pepa Agent Skills</a>
+    <nav aria-label="主要导航">
+      <a href="./">产品首页</a>
+      <a href="./#setup">安装与接入</a>
+      <a href="https://github.com/streamify-one/ourpepa-agent-skills">GitHub ↗</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <header class="catalog-intro">
+      <p class="eyebrow">Pepa MCP</p>
+      <h1>工具目录</h1>
+      <p class="lead">20 个已定义工具，涵盖投前调研、方案制作与投放跟进。</p>
+      <p class="catalog-note">托管服务待开放。上线后，实际可调用的工具取决于账号市场、授权范围及功能开关。</p>
+    </header>
+    <div class="catalog-controls" data-controls hidden>
+      <label for="tool-query">搜索工具
+        <input id="tool-query" type="search" placeholder="例如 创作者、pepa_get_job、plans.write">
+      </label>
+      <label for="tool-category">任务分类
+        <select id="tool-category">
+          <option value="">全部分类</option>
+          <option value="account">账户与任务</option>
+          <option value="creators">找创作者</option>
+          <option value="research">调研热门内容</option>
+          <option value="brand">管理品牌与产品资料</option>
+          <option value="plans">起草与核对方案</option>
+          <option value="campaigns">跟进投放与效果</option>
+        </select>
+      </label>
+      <p id="tool-count" role="status">显示全部 20 个工具</p>
+    </div>
+    <noscript>
+      <nav aria-label="工具分类">
+        <a href="#account">账户与任务</a>
+        <a href="#creators">找创作者</a>
+        <a href="#research">调研热门内容</a>
+        <a href="#brand">管理品牌与产品资料</a>
+        <a href="#plans">起草与核对方案</a>
+        <a href="#campaigns">跟进投放与效果</a>
+      </nav>
+    </noscript>
+    <p id="tools-empty" class="catalog-note" hidden>没有匹配的工具。试试其他关键词或选择全部分类。</p>
+      <section id="account" class="tool-group" data-tool-group aria-labelledby="account-title">
+        <h2 id="account-title">账户与任务</h2>
+        <p>先核对市场、权限与额度，再查看用量或跟进异步任务。</p>
+        <ul class="tool-grid">
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>查看账户摘要</h3></div>
+            <code class="tool-name">pepa_get_account_summary</code>
+            <p>核对当前市场、授权权限、当日额度及计费模式。</p>
+            <p class="tool-scope">权限 <code>account.read</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>查看用量</h3></div>
+            <code class="tool-name">pepa_list_usage</code>
+            <p>按日期、工具和供应商查看 Token 与外部调用量。</p>
+            <p class="tool-scope">权限 <code>account.read</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>查询任务状态</h3></div>
+            <code class="tool-name">pepa_get_job</code>
+            <p>按 job_id 查询进度或结果。读取结果还需要发起工具对应的权限。</p>
+            <p class="tool-scope">权限 <code>jobs.read</code></p>
+          </li>
+        </ul>
+      </section>
+      <section id="creators" class="tool-group" data-tool-group aria-labelledby="creators-title">
+        <h2 id="creators-title">找创作者</h2>
+        <p>按推广需求筛选库内素人，也可以按关键词找库外候选。</p>
+        <ul class="tool-grid">
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>搜索库内创作者</h3></div>
+            <code class="tool-name">pepa_search_creators</code>
+            <p>根据自然语言需求搜索 Pepa 素人池，返回公开资料、汇总指标与 creator_ref。</p>
+            <p class="tool-scope">权限 <code>creators.search</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>查看创作者池统计</h3></div>
+            <code class="tool-name">pepa_creator_pool_stats</code>
+            <p>按结构化条件查询规模与指标分位数，样本不足时限制展示。</p>
+            <p class="tool-scope">权限 <code>creators.search</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>查看创作者画像</h3></div>
+            <code class="tool-name">pepa_get_creator_profile</code>
+            <p>用 creator_ref 查看单个创作者的公开画像和汇总指标。</p>
+            <p class="tool-scope">权限 <code>creators.search</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>发现库外创作者</h3></div>
+            <code class="tool-name">pepa_discover_creators</code>
+            <p>按关键词和平台实时发现候选，返回 candidate_id 和公开汇总指标。</p>
+            <p class="tool-scope">权限 <code>creators.discover</code></p>
+          </li>
+        </ul>
+      </section>
+      <section id="research" class="tool-group" data-tool-group aria-labelledby="research-title">
+        <h2 id="research-title">调研热门内容</h2>
+        <p>查找热门作品、回看调研记录，也可以拆解国内作品。</p>
+        <ul class="tool-grid">
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>查找热门作品</h3></div>
+            <code class="tool-name">pepa_search_viral_posts</code>
+            <p>在所选市场的平台按关键词找热门公开作品，返回作品特征、公开指标和调研记录。</p>
+            <p class="tool-scope">权限 <code>viral.search</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>列出调研记录</h3></div>
+            <code class="tool-name">pepa_list_research_runs</code>
+            <p>查看此 MCP 凭证及其轮换前凭证发起的爆款调研记录。</p>
+            <p class="tool-scope">权限 <code>viral.search</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>查看调研详情</h3></div>
+            <code class="tool-name">pepa_get_research_run</code>
+            <p>用 run_id 回看作品、post_ref 及作品的拆解状态。</p>
+            <p class="tool-scope">权限 <code>viral.search</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>拆解热门作品</h3><span class="market-note">仅国内</span></div>
+            <code class="tool-name">pepa_analyze_viral_post</code>
+            <p>用 run_id 和 post_ref 拆解作品开头、结构、角度、卖点和可复用方法。</p>
+            <p class="tool-scope">权限 <code>viral.analyze</code></p>
+          </li>
+        </ul>
+      </section>
+      <section id="brand" class="tool-group" data-tool-group aria-labelledby="brand-title">
+        <h2 id="brand-title">管理品牌与产品资料</h2>
+        <p>读取账号已有资料，并把可复用的产品信息保存为档案。</p>
+        <ul class="tool-grid">
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>查看品牌资料</h3></div>
+            <code class="tool-name">pepa_list_brand_resources</code>
+            <p>查看本市场品牌档案、可复用产品档案和已就绪的品牌素材。</p>
+            <p class="tool-scope">权限 <code>brand.read</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>保存产品档案</h3></div>
+            <code class="tool-name">pepa_upsert_product_profile</code>
+            <p>创建或更新产品名称、公开链接、卖点、目标受众等档案字段。</p>
+            <p class="tool-scope">权限 <code>brand.write</code></p>
+          </li>
+        </ul>
+      </section>
+      <section id="plans" class="tool-group" data-tool-group aria-labelledby="plans-title">
+        <h2 id="plans-title">起草与核对方案</h2>
+        <p>生成或续写方案、核对报价，最后回到 Pepa 确认。</p>
+        <ul class="tool-grid">
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>生成或续写方案</h3></div>
+            <code class="tool-name">pepa_generate_campaign_plan</code>
+            <p>从推广需求起草方案，信息不足时返回待回答问题，支持补充后继续。</p>
+            <p class="tool-scope">权限 <code>plans.write</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>列出推广方案</h3></div>
+            <code class="tool-name">pepa_list_campaign_plans</code>
+            <p>查看当前市场可见的方案，以及哪些方案可通过 MCP 继续编辑。</p>
+            <p class="tool-scope">权限 <code>plans.read</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>查看方案详情</h3></div>
+            <code class="tool-name">pepa_get_campaign_plan</code>
+            <p>用 plan_id 查询方案摘要、报价、阶段、版本和 Web 链接。</p>
+            <p class="tool-scope">权限 <code>plans.read</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>编辑方案字段</h3></div>
+            <code class="tool-name">pepa_update_campaign_plan</code>
+            <p>凭方案版本更新通过 MCP 创建的方案，同步重算报价。</p>
+            <p class="tool-scope">权限 <code>plans.write</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>生成网页确认链接</h3></div>
+            <code class="tool-name">pepa_create_plan_checkout_handoff</code>
+            <p>锁定当前方案快照和报价，生成短期 Web 确认链接。确认与支付在 Pepa 网页完成。</p>
+            <p class="tool-scope">权限 <code>plans.write</code></p>
+          </li>
+        </ul>
+      </section>
+      <section id="campaigns" class="tool-group" data-tool-group aria-labelledby="campaigns-title">
+        <h2 id="campaigns-title">跟进投放与效果</h2>
+        <p>读取已发起的投放项目、执行进度和作品表现。</p>
+        <ul class="tool-grid">
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>列出投放项目</h3></div>
+            <code class="tool-name">pepa_list_campaigns</code>
+            <p>查看当前市场下本人投放项目的预算、支出和执行进度。</p>
+            <p class="tool-scope">权限 <code>campaigns.read</code></p>
+          </li>
+          <li class="tool-entry" data-tool>
+            <div class="tool-heading"><h3>读取投放报告</h3></div>
+            <code class="tool-name">pepa_get_campaign_report</code>
+            <p>按项目查看任务进展、按日数据和作品发布记录。</p>
+            <p class="tool-scope">权限 <code>campaigns.read</code></p>
+          </li>
+        </ul>
+      </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Pepa Agent Skills · MIT</span>
+    <a href="https://github.com/streamify-one/ourpepa-agent-skills#20-个已定义工具">查看 README ↗</a>
+  </footer>
+</body>
+</html>

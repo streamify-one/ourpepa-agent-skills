@@ -6,15 +6,67 @@ Pepa Agent Skills 是 Pepa 拍吧面向 AI 客户端的接入工具。公开发�
 
 > **发布状态** · npm `0.1.0` 已公开发布。托管 MCP 服务正在准备开放，当前可以安装 CLI、生成配置和检查市场地址。实际授权与工具调用以 Pepa 客户工作台开放的能力为准。
 
-## Pepa MCP 能做什么
+## 20 个已定义工具
 
-| 使用场景 | 可以交给客户端的任务 |
-| --- | --- |
-| 筛选创作者 | 根据产品、平台和内容风格搜索素人创作者，查看授权范围内的资料 |
-| 调研热门内容 | 按市场和主题查找热门社媒帖子，归纳常见开头和内容形式 |
-| 起草推广方案 | 根据目标受众、预算和已选参考起草方案，回到 Pepa 审核后再继续执行 |
+[浏览可搜索的工具目录](https://streamify-one.github.io/ourpepa-agent-skills/tools.html)
 
-工具和数据访问受市场、账号权限及授权范围约束。
+以下是 Pepa MCP 的工具目录。连接开放后，客户端的 `tools/list` 会按市场与授权范围返回工具，实际调用还受账号功能开关、平台支持及额度限制。
+
+### 账户与任务
+
+| 工具 | 权限 | 用途 |
+| --- | --- | --- |
+| 查看账户摘要 · `pepa_get_account_summary` | `account.read` | 核对当前市场、授权权限、当日额度及计费模式。 |
+| 查看用量 · `pepa_list_usage` | `account.read` | 按日期、工具和供应商查看 Token 与外部调用量。 |
+| 查询任务状态 · `pepa_get_job` | `jobs.read` | 按 job_id 查询进度或结果。读取结果还需要发起工具对应的权限。 |
+
+### 找创作者
+
+| 工具 | 权限 | 用途 |
+| --- | --- | --- |
+| 搜索库内创作者 · `pepa_search_creators` | `creators.search` | 根据自然语言需求搜索 Pepa 素人池，返回公开资料、汇总指标与 creator_ref。 |
+| 查看创作者池统计 · `pepa_creator_pool_stats` | `creators.search` | 按结构化条件查询规模与指标分位数，样本不足时限制展示。 |
+| 查看创作者画像 · `pepa_get_creator_profile` | `creators.search` | 用 creator_ref 查看单个创作者的公开画像和汇总指标。 |
+| 发现库外创作者 · `pepa_discover_creators` | `creators.discover` | 按关键词和平台实时发现候选，返回 candidate_id 和公开汇总指标。 |
+
+### 调研热门内容
+
+| 工具 | 权限 | 用途 |
+| --- | --- | --- |
+| 查找热门作品 · `pepa_search_viral_posts` | `viral.search` | 在所选市场的平台按关键词找热门公开作品，返回作品特征、公开指标和调研记录。 |
+| 列出调研记录 · `pepa_list_research_runs` | `viral.search` | 查看此 MCP 凭证及其轮换前凭证发起的爆款调研记录。 |
+| 查看调研详情 · `pepa_get_research_run` | `viral.search` | 用 run_id 回看作品、post_ref 及作品的拆解状态。 |
+| 拆解热门作品 · `pepa_analyze_viral_post` | `viral.analyze` | 仅国内。用 run_id 和 post_ref 拆解作品开头、结构、角度、卖点和可复用方法。 |
+
+### 管理品牌与产品资料
+
+| 工具 | 权限 | 用途 |
+| --- | --- | --- |
+| 查看品牌资料 · `pepa_list_brand_resources` | `brand.read` | 查看本市场品牌档案、可复用产品档案和已就绪的品牌素材。 |
+| 保存产品档案 · `pepa_upsert_product_profile` | `brand.write` | 创建或更新产品名称、公开链接、卖点、目标受众等档案字段。 |
+
+### 起草与核对方案
+
+| 工具 | 权限 | 用途 |
+| --- | --- | --- |
+| 生成或续写方案 · `pepa_generate_campaign_plan` | `plans.write` | 从推广需求起草方案，信息不足时返回待回答问题，支持补充后继续。 |
+| 列出推广方案 · `pepa_list_campaign_plans` | `plans.read` | 查看当前市场可见的方案，以及哪些方案可通过 MCP 继续编辑。 |
+| 查看方案详情 · `pepa_get_campaign_plan` | `plans.read` | 用 plan_id 查询方案摘要、报价、阶段、版本和 Web 链接。 |
+| 编辑方案字段 · `pepa_update_campaign_plan` | `plans.write` | 凭方案版本更新通过 MCP 创建的方案，同步重算报价。 |
+| 生成网页确认链接 · `pepa_create_plan_checkout_handoff` | `plans.write` | 锁定当前方案快照和报价，生成短期 Web 确认链接。确认与支付在 Pepa 网页完成。 |
+
+### 跟进投放与效果
+
+| 工具 | 权限 | 用途 |
+| --- | --- | --- |
+| 列出投放项目 · `pepa_list_campaigns` | `campaigns.read` | 查看当前市场下本人投放项目的预算、支出和执行进度。 |
+| 读取投放报告 · `pepa_get_campaign_report` | `campaigns.read` | 按项目查看任务进展、按日数据和作品发布记录。 |
+
+### 市场、任务和用量
+
+- **市场与平台** · 爆款检索和库外发现的国内平台为小红书、抖音，海外平台为 TikTok、Instagram、X、Reddit。单条爆款作品拆解仅支持国内市场。
+- **异步任务** · 检索爆款、拆解作品和生成方案可能返回 `running`。保留 `job_id`，按 `poll_after_seconds` 查询；出现 `needs_input` 时按提示补充信息，续写方案使用 `plan_id` 和 `revision`。
+- **计费** · 先看账户摘要中的 `billing_mode`。在启用实扣的市场，库内创作者搜索、库外发现、爆款检索、作品拆解和方案生成可能消耗 AI 点数。库外发现有独立计费规则。
 
 ## 安装与运行
 
@@ -64,6 +116,14 @@ pepa-mcp --help
 Claude Desktop 一类客户端可以从远程连接器界面添加 URL。Codex、Claude Code、Cursor、WorkBuddy、Antigravity 和 OpenClaw 的命令、配置字段及认证入口各有差异，开放后以 Pepa 接入指南显示的对应模板为准。
 
 ## 可以试试这些任务
+
+| 任务 | 推荐调用顺序 |
+| --- | --- |
+| 围绕新品做投前调研 | `pepa_get_account_summary` → `pepa_search_creators` → `pepa_search_viral_posts`。检索尚未完成时，用 `pepa_get_job` 查询结果。 |
+| 从产品资料起草方案 | `pepa_list_brand_resources` → `pepa_generate_campaign_plan` → `pepa_get_campaign_plan`。核对方案后，可用 `pepa_create_plan_checkout_handoff` 生成网页确认链接。 |
+| 查本市场的投放进度 | `pepa_list_campaigns` → `pepa_get_campaign_report`。用列表返回的 `campaign_id` 查询指定项目。 |
+
+也可以直接在 AI 客户端描述目标。
 
 - 为一款通勤背包找适合做职场穿搭的素人创作者，列出筛选理由。
 - 调研近一个月与通勤背包相关的热门内容，归纳常见开头和拍摄场景。
