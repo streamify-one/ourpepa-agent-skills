@@ -10,10 +10,10 @@
   "engines": {
     "node": ">=20"
   },
-  "homepage": "https://github.com/streamify-one/ourpepa-mcp#readme",
+  "homepage": "https://github.com/streamify-one/ourpepa-agent-skills#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/streamify-one/ourpepa-mcp.git"
+    "url": "git+https://github.com/streamify-one/ourpepa-agent-skills.git"
   },
   "publishConfig": {
     "access": "public"
