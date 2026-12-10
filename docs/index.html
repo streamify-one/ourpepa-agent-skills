@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pepa Agent Skills 为 AI 客户端生成 Pepa MCP 的国内与海外接入配置。查看安装命令、授权方式与产品状态。">
+  <meta name="theme-color" content="#fcf8f3">
+  <link rel="canonical" href="https://streamify-one.github.io/ourpepa-agent-skills/">
+  <link rel="stylesheet" href="styles.css">
+  <script src="setup.js" defer></script>
+  <title>Pepa Agent Skills · Pepa MCP 接入工具</title>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="Pepa Agent Skills 首页"><span class="mark">p.</span> Pepa Agent Skills</a>
+    <nav aria-label="主要导航">
+      <a href="#capabilities">产品能力</a>
+      <a href="#setup">接入</a>
+      <a href="https://github.com/streamify-one/ourpepa-agent-skills">GitHub ↗</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Pepa MCP</p>
+        <h1 id="hero-title">把 Pepa 推广工具接入你的 AI 客户端</h1>
+        <p class="lead">从筛选创作者、调研热门内容到起草推广方案，让 AI 客户端在你授权的范围内使用 Pepa 的推广工具。</p>
+        <div class="actions">
+          <a class="button primary" href="#setup">查看安装与配置</a>
+          <a class="button secondary" href="https://www.npmjs.com/package/@ourpepa/agent-skills">在 npm 查看 ↗</a>
+        </div>
+        <p class="availability"><span></span> CLI 0.1.0 已发布 · 托管 MCP 服务待开放</p>
+      </div>
+      <div class="preview" aria-labelledby="preview-title">
+        <header><span id="preview-title">Pepa 接入配置</span><span>Streamable HTTP</span></header>
+        <fieldset class="markets">
+          <legend>选择市场</legend>
+          <label><input type="radio" name="market" value="cn" checked> 国内 CN</label>
+          <label><input type="radio" name="market" value="global"> 海外 GLOBAL</label>
+        </fieldset>
+        <div class="code-head"><span>配置预览</span><button type="button" data-copy="example" hidden>复制 JSON</button></div>
+        <pre><code id="example">{
+  "mcpServers": {
+    "pepa": {
+      "url": "https://ourpepa.com/api/mcp/customer/v1/cn"
+    }
+  }
+}</code></pre>
+        <p class="preview-note">配置生成后，可复制到支持远程 MCP 的客户端。</p>
+      </div>
+    </section>
+    <section class="wrap section" id="capabilities" aria-labelledby="capabilities-title">
+      <h2 id="capabilities-title">用 Pepa MCP 处理投前工作</h2>
+      <div class="features">
+        <article><h3>筛选创作者</h3><p>按产品、平台和内容风格搜索适合合作的素人创作者。</p></article>
+        <article><h3>调研热门内容</h3><p>围绕产品和主题查找热门帖子，分析常见开头与拍摄形式。</p></article>
+        <article><h3>起草推广方案</h3><p>结合目标、预算和参考内容生成方案，再回 Pepa 核对细节。</p></article>
+      </div>
+    </section>
+    <section class="wrap section setup" id="setup" aria-labelledby="setup-title">
+      <div><h2 id="setup-title">安装与配置</h2><p>需要 Node.js 20 或更新版本。选择上方市场后，复制对应命令运行。</p></div>
+      <div class="setup-body">
+        <div class="command">
+          <div class="code-head"><span>在终端运行</span><button type="button" data-copy="install" hidden>复制命令</button></div>
+          <pre><code id="install">npx --yes --package=@ourpepa/agent-skills@0.1.0 pepa-mcp cn</code></pre>
+        </div>
+        <ol>
+          <li>把生成的 URL 或 JSON 填入客户端的远程 MCP 设置。</li>
+          <li>服务开放后，按客户端提示完成 OAuth 授权，或在凭证设置中填写 Pepa API Key。</li>
+          <li>调用 <code>pepa_get_account_summary</code>，核对账号和市场。</li>
+        </ol>
+        <a href="https://github.com/streamify-one/ourpepa-agent-skills#readme">完整接入文档 ↗</a>
+      </div>
+    </section>
+    <section class="wrap section setup" aria-labelledby="faq-title">
+      <div><h2 id="faq-title">常见问题</h2></div>
+      <div>
+        <details><summary>安装 npm 包后能马上调用 MCP 吗？</summary><p>当前可以安装并生成配置。远程授权和工具调用以 Pepa 客户工作台的开放状态为准。</p></details>
+        <details><summary>国内和海外应该选哪个？</summary><p>选择与你登录的 Pepa 客户账号一致的市场。服务开放后，可在工作台的接入指南中确认。</p></details>
+        <details><summary>如何反馈问题？</summary><p>CLI 和文档问题可以提交到 <a href="https://github.com/streamify-one/ourpepa-agent-skills/issues">GitHub Issues</a>，附上市场、Node.js 版本及已脱敏的错误信息。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Pepa Agent Skills · MIT</span><a href="https://ourpepa.com/">Pepa 官网 ↗</a></footer>
+  <p id="copy-status" class="sr-only" role="status"></p>
+</body>
+</html>
