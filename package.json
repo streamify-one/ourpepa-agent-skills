@@ -1,5 +1,5 @@
 {
-  "name": "@ourpepa/mcp",
+  "name": "@ourpepa/agent-skills",
   "version": "0.1.0",
   "description": "Generate Streamable HTTP connection settings for the hosted Pepa MCP service.",
   "license": "MIT",
