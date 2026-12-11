@@ -30,20 +30,21 @@
           <a class="button primary" href="#setup">查看安装与配置</a>
           <a class="button secondary" href="tools.html">浏览 20 个工具</a>
         </div>
-        <p class="availability"><span></span> CLI 0.1.0 已发布 · 托管 MCP 服务待开放</p>
+        <p class="availability"><span></span> CLI 0.2.0 · 统一端点默认按对话自动区分国内与海外</p>
       </div>
       <div class="preview" aria-labelledby="preview-title">
         <header><span id="preview-title">Pepa 接入配置</span><span>Streamable HTTP</span></header>
         <fieldset class="markets">
-          <legend>选择市场</legend>
-          <label><input type="radio" name="market" value="cn" checked> 国内 CN</label>
-          <label><input type="radio" name="market" value="global"> 海外 GLOBAL</label>
+          <legend>选择端点</legend>
+          <label><input type="radio" name="market" value="auto" checked> 统一端点（推荐）</label>
+          <label><input type="radio" name="market" value="cn"> 固定国内 CN</label>
+          <label><input type="radio" name="market" value="global"> 固定海外 GLOBAL</label>
         </fieldset>
         <div class="code-head"><span>配置预览</span><button type="button" data-copy="example" hidden>复制 JSON</button></div>
         <pre><code id="example">{
   "mcpServers": {
     "pepa": {
-      "url": "https://ourpepa.com/api/mcp/customer/v1/cn"
+      "url": "https://ourpepa.com/api/mcp/customer/v1"
     }
   }
 }</code></pre>
@@ -89,7 +90,7 @@
       <div class="setup-body">
         <div class="command">
           <div class="code-head"><span>在终端运行</span><button type="button" data-copy="install" hidden>复制命令</button></div>
-          <pre><code id="install">npx --yes --package=@ourpepa/agent-skills@0.1.0 pepa-mcp cn</code></pre>
+          <pre><code id="install">npx --yes --package=@ourpepa/agent-skills@0.2.0 pepa-mcp</code></pre>
         </div>
         <ol>
           <li>把生成的 URL 或 JSON 填入客户端的远程 MCP 设置。</li>
@@ -103,7 +104,7 @@
       <div><h2 id="faq-title">常见问题</h2></div>
       <div>
         <details><summary>安装 npm 包后能马上调用 MCP 吗？</summary><p>当前可以安装并生成配置。远程授权和工具调用以 Pepa 客户工作台的开放状态为准。</p></details>
-        <details><summary>国内和海外应该选哪个？</summary><p>选择与你登录的 Pepa 客户账号一致的市场。服务开放后，可在工作台的接入指南中确认。</p></details>
+        <details><summary>统一端点与固定国内/海外端点应该选哪个？</summary><p>推荐直接使用统一端点：装一次即可，单市场账号自动命中，双市场账号在使用时按平台或参数自动区分国内与海外。只有在需要将某个客户端或团队硬锁定到单一市场时，才选择固定 CN / GLOBAL 端点。</p></details>
         <details><summary>如何反馈问题？</summary><p>CLI 和文档问题可以提交到 <a href="https://github.com/streamify-one/ourpepa-agent-skills/issues">GitHub Issues</a>，附上市场、Node.js 版本及已脱敏的错误信息。</p></details>
       </div>
     </section>

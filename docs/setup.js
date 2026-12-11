@@ -3,9 +3,13 @@ const command = document.querySelector("#install");
 const copyStatus = document.querySelector("#copy-status");
 
 function updateMarket(market) {
-  const url = "https://ourpepa.com/api/mcp/customer/v1/" + market;
+  const base = "https://ourpepa.com/api/mcp/customer/v1";
+  const fixed = market === "cn" || market === "global";
+  const url = fixed ? `${base}/${market}` : base;
   example.textContent = JSON.stringify({ mcpServers: { pepa: { url } } }, null, 2);
-  command.textContent = "npx --yes --package=@ourpepa/agent-skills@0.1.0 pepa-mcp " + market;
+  command.textContent = fixed
+    ? `npx --yes --package=@ourpepa/agent-skills@0.2.0 pepa-mcp ${market}`
+    : "npx --yes --package=@ourpepa/agent-skills@0.2.0 pepa-mcp";
 }
 
 for (const input of document.querySelectorAll('input[name="market"]')) {

@@ -2,9 +2,9 @@
 
 [产品网站](https://streamify-one.github.io/ourpepa-agent-skills/) · [npm 包](https://www.npmjs.com/package/@ourpepa/agent-skills) · [Pepa 官网](https://ourpepa.com/)
 
-Pepa Agent Skills 是 Pepa 拍吧面向 AI 客户端的接入工具。公开发行包 `@ourpepa/agent-skills` 提供 `pepa-mcp` 命令，用于生成国内或海外市场的 Streamable HTTP 配置。连接、身份授权和工具调用由你的 MCP 客户端完成。
+Pepa Agent Skills 是 Pepa 拍吧面向 AI 客户端的接入工具。公开发行包 `@ourpepa/agent-skills` 提供 `pepa-mcp` 命令，默认输出**统一 Streamable HTTP 端点**（一次安装、按对话自动区分国内与海外市场），同时继续保留 `cn` / `global` 单市场固定端点。连接、身份授权和工具调用由你的 MCP 客户端完成。
 
-> **发布状态** · npm `0.1.0` 已公开发布。托管 MCP 服务正在准备开放，当前可以安装 CLI、生成配置和检查市场地址。实际授权与工具调用以 Pepa 客户工作台开放的能力为准。
+> **发布状态** · npm `0.2.0` 默认使用统一端点 `https://ourpepa.com/api/mcp/customer/v1`，并保留 `/cn` 与 `/global` 固定单市场端点。实际授权与工具调用以 Pepa 客户工作台开放的能力为准。
 
 ## 20 个已定义工具
 
@@ -73,30 +73,35 @@ Pepa Agent Skills 是 Pepa 拍吧面向 AI 客户端的接入工具。公开发�
 需要 Node.js **20 或更新版本**和 npm。无需全局安装即可从 npm 运行。
 
 ```sh
-npx --yes --package=@ourpepa/agent-skills@0.1.0 pepa-mcp cn
-npx --yes --package=@ourpepa/agent-skills@0.1.0 pepa-mcp global
+# 推荐：统一端点（一次安装，使用时按平台/账号自动区分国内与海外）
+npx --yes --package=@ourpepa/agent-skills@0.2.0 pepa-mcp
+
+# 可选：按市场固定端点（适用于团队硬隔离或单市场脚本）
+npx --yes --package=@ourpepa/agent-skills@0.2.0 pepa-mcp cn
+npx --yes --package=@ourpepa/agent-skills@0.2.0 pepa-mcp global
 ```
 
 如需将命令安装到本机，可使用以下方式。
 
 ```sh
-npm install --global @ourpepa/agent-skills@0.1.0
+npm install --global @ourpepa/agent-skills@0.2.0
 pepa-mcp --help
 ```
 
 | 参数 | 作用 |
 | --- | --- |
-| `cn` | 输出国内市场端点 |
-| `global` | 输出海外市场端点 |
+| （留空，推荐） | 输出统一端点 `https://ourpepa.com/api/mcp/customer/v1`，使用时按对话与平台自动区分国内/海外 |
+| `cn` | 输出固定国内市场端点 `https://ourpepa.com/api/mcp/customer/v1/cn` |
+| `global` | 输出固定海外市场端点 `https://ourpepa.com/api/mcp/customer/v1/global` |
 | `--help`、`-h` | 显示命令用法 |
 
-输出为 JSON，适用于接受 `mcpServers` 配置的客户端。以下是国内市场的输出样式。
+输出为 JSON，适用于接受 `mcpServers` 配置的客户端。以下是默认统一端点的输出样式。
 
 ```json
 {
   "mcpServers": {
     "pepa": {
-      "url": "https://ourpepa.com/api/mcp/customer/v1/cn"
+      "url": "https://ourpepa.com/api/mcp/customer/v1"
     }
   }
 }
@@ -106,12 +111,13 @@ pepa-mcp --help
 
 ## 连接与授权
 
-服务开放后，登录 Pepa 客户工作台，在「个人资料与设置 → 一键接入指南」核对当前市场的端点和客户端操作步骤。
+登录 Pepa 客户工作台，在「个人资料与设置 → 连接 AI 客户端」核对端点和客户端操作步骤。
 
-1. 在客户端添加远程 MCP 服务器，选择 **Streamable HTTP**。若客户端只需要 URL，复制 JSON 中的 `url`。
-2. 客户端支持 OAuth 时，按提示登录 Pepa、核对市场和权限，再确认授权。
-3. 客户端使用 API Key 时，在 Pepa 的「API Key」分区创建密钥。把密钥保存在客户端的凭证设置中，并将其作为 `Authorization: Bearer <API_KEY>` 请求头发送。请勿把密钥提交到 Git 或贴到工单。
-4. 调用 `pepa_get_account_summary` 检查当前连接的账号与市场。需要撤销时，在 Pepa 设置中撤销对应 OAuth 连接或吊销 API Key。
+1. 在客户端添加远程 MCP 服务器，选择 **Streamable HTTP**。若客户端只需要 URL，复制统一端点 `https://ourpepa.com/api/mcp/customer/v1`。
+2. 客户端支持 OAuth 时，按提示登录 Pepa、核对市场（单市场自动勾选，双市场可一次同时授权 CN 与 GLOBAL）和权限，再确认授权。
+3. 使用过程中：单市场凭证自动路由；双市场凭证会根据目标平台（小红书/抖音/视频号 → `CN`，TikTok/Instagram/X/Reddit → `GLOBAL`）、已有方案/项目/任务 ID 或显式 `market` 参数自动区分国内与海外。
+4. 客户端使用 API Key 时，在 Pepa 的「API Key」分区创建密钥。把密钥保存在客户端的凭证设置中，并将其作为 `Authorization: Bearer <API_KEY>` 请求头发送。请勿把密钥提交到 Git 或贴到工单。
+5. 调用 `pepa_get_account_summary` 检查当前连接的账号、可用市场与额度。需要撤销时，在 Pepa 设置中撤销对应 OAuth 连接或吊销 API Key。
 
 Claude Desktop 一类客户端可以从远程连接器界面添加 URL。Codex、Claude Code、Cursor、WorkBuddy、Antigravity 和 OpenClaw 的命令、配置字段及认证入口各有差异，开放后以 Pepa 接入指南显示的对应模板为准。
 
@@ -141,7 +147,7 @@ Claude Desktop 一类客户端可以从远程连接器界面添加 URL。Codex�
 
 ## 版本、反馈与许可
 
-当前发行版为 `0.1.0`，提供国内和海外的远程配置生成命令。完整版本记录见 [npm Versions](https://www.npmjs.com/package/@ourpepa/agent-skills?activeTab=versions)。
+当前发行版为 `0.2.0`，默认输出统一端点并兼容国内和海外固定端点。完整版本记录见 [npm Versions](https://www.npmjs.com/package/@ourpepa/agent-skills?activeTab=versions)。
 
 CLI 或文档问题可在 [GitHub Issues](https://github.com/streamify-one/ourpepa-agent-skills/issues) 反馈。建议附上 Node.js 版本、市场参数和已脱敏的错误信息。账户和授权问题请使用 [Pepa 官网](https://ourpepa.com/) 的支持入口。
 
