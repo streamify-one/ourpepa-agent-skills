@@ -18,7 +18,7 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "pepa-mcp": "./bin/pepa-mcp.js"
+    "pepa-mcp": "bin/pepa-mcp.js"
   },
   "engines": {
     "node": ">=20"
