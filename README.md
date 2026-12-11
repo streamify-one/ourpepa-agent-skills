@@ -12,55 +12,55 @@ Pepa Agent Skills 是 Pepa 拍吧面向 AI 客户端的接入工具。公开发�
 
 以下是 Pepa MCP 的工具目录。连接开放后，客户端的 `tools/list` 会按市场与授权范围返回工具，实际调用还受账号功能开关、平台支持及额度限制。
 
-### 账户与任务
+### 账户与任务（3 个）
 
-| 工具 | 权限 | 用途 |
-| --- | --- | --- |
-| 查看账户摘要 · `pepa_get_account_summary` | `account.read` | 核对当前市场、授权权限、当日额度及计费模式。 |
-| 查看用量 · `pepa_list_usage` | `account.read` | 按日期、工具和供应商查看 Token 与外部调用量。 |
-| 查询任务状态 · `pepa_get_job` | `jobs.read` | 按 job_id 查询进度或结果。读取结果还需要发起工具对应的权限。 |
+| 工具 | 权限 | 市场 | 计费 | 用途 |
+| --- | --- | --- | --- | --- |
+| 查看账户摘要 · `pepa_get_account_summary` | `account.read` | CN / GLOBAL | 免费 | 核对当前市场、可用市场、授权权限、当日额度、余额及计费模式。 |
+| 查看用量 · `pepa_list_usage` | `account.read` | CN / GLOBAL | 免费 | 按日期、工具和供应商查看 Token、外部调用量与点数消耗。 |
+| 查询任务状态 · `pepa_get_job` | `jobs.read` | CN / GLOBAL | 免费 | 按 `job_id` 查询异步任务进度或结果（需具备对应发起工具的权限）。 |
 
-### 找创作者
+### 找创作者（4 个）
 
-| 工具 | 权限 | 用途 |
-| --- | --- | --- |
-| 搜索库内创作者 · `pepa_search_creators` | `creators.search` | 根据自然语言需求搜索 Pepa 素人池，返回公开资料、汇总指标与 creator_ref。 |
-| 查看创作者池统计 · `pepa_creator_pool_stats` | `creators.search` | 按结构化条件查询规模与指标分位数，样本不足时限制展示。 |
-| 查看创作者画像 · `pepa_get_creator_profile` | `creators.search` | 用 creator_ref 查看单个创作者的公开画像和汇总指标。 |
-| 发现库外创作者 · `pepa_discover_creators` | `creators.discover` | 按关键词和平台实时发现候选，返回 candidate_id 和公开汇总指标。 |
+| 工具 | 权限 | 市场 | 计费 | 用途 |
+| --- | --- | --- | --- | --- |
+| 搜索库内创作者 · `pepa_search_creators` | `creators.search` | CN / GLOBAL | 计费 | 按自然语言需求搜索 Pepa 素人池，返回公开资料、汇总指标与 `creator_ref`。 |
+| 查看创作者池统计 · `pepa_creator_pool_stats` | `creators.search` | CN / GLOBAL | 免费 | 按结构化条件查询创作者池规模与指标分位数，样本不足时限制展示。 |
+| 查看创作者画像 · `pepa_get_creator_profile` | `creators.search` | CN / GLOBAL | 免费 | 用 `creator_ref` 查看单个创作者的公开画像与汇总指标。 |
+| 发现库外创作者 · `pepa_discover_creators` | `creators.discover` | CN / GLOBAL | 计费（独立规则） | 按关键词和平台实时发现库外候选，返回脱敏 `candidate_id` 与公开汇总指标。 |
 
-### 调研热门内容
+### 调研热门内容（4 个）
 
-| 工具 | 权限 | 用途 |
-| --- | --- | --- |
-| 查找热门作品 · `pepa_search_viral_posts` | `viral.search` | 在所选市场的平台按关键词找热门公开作品，返回作品特征、公开指标和调研记录。 |
-| 列出调研记录 · `pepa_list_research_runs` | `viral.search` | 查看此 MCP 凭证及其轮换前凭证发起的爆款调研记录。 |
-| 查看调研详情 · `pepa_get_research_run` | `viral.search` | 用 run_id 回看作品、post_ref 及作品的拆解状态。 |
-| 拆解热门作品 · `pepa_analyze_viral_post` | `viral.analyze` | 仅国内。用 run_id 和 post_ref 拆解作品开头、结构、角度、卖点和可复用方法。 |
+| 工具 | 权限 | 市场 | 计费 | 用途 |
+| --- | --- | --- | --- | --- |
+| 查找热门作品 · `pepa_search_viral_posts` | `viral.search` | CN / GLOBAL | 计费（异步） | 按关键词和平台检索热门公开作品，返回作品特征、公开指标与 `run_id`。 |
+| 列出调研记录 · `pepa_list_research_runs` | `viral.search` | CN / GLOBAL | 免费 | 查看当前凭证及其轮换前凭证发起的爆款调研历史记录。 |
+| 查看调研详情 · `pepa_get_research_run` | `viral.search` | CN / GLOBAL | 免费 | 用 `run_id` 回看作品列表、`post_ref` 及每条作品的拆解状态。 |
+| 拆解热门作品 · `pepa_analyze_viral_post` | `viral.analyze` | 仅 CN | 计费（异步） | 用 `run_id` 和 `post_ref` 拆解作品开头、结构、角度、卖点与可复用方法。 |
 
-### 管理品牌与产品资料
+### 管理品牌与产品资料（2 个）
 
-| 工具 | 权限 | 用途 |
-| --- | --- | --- |
-| 查看品牌资料 · `pepa_list_brand_resources` | `brand.read` | 查看本市场品牌档案、可复用产品档案和已就绪的品牌素材。 |
-| 保存产品档案 · `pepa_upsert_product_profile` | `brand.write` | 创建或更新产品名称、公开链接、卖点、目标受众等档案字段。 |
+| 工具 | 权限 | 市场 | 计费 | 用途 |
+| --- | --- | --- | --- | --- |
+| 查看品牌资料 · `pepa_list_brand_resources` | `brand.read` | CN / GLOBAL | 免费 | 查看本市场品牌档案、可复用产品档案和已就绪的品牌素材。 |
+| 保存产品档案 · `pepa_upsert_product_profile` | `brand.write` | CN / GLOBAL | 免费 | 创建或更新产品名称、公开链接、卖点、目标受众等档案字段。 |
 
-### 起草与核对方案
+### 起草与核对方案（5 个）
 
-| 工具 | 权限 | 用途 |
-| --- | --- | --- |
-| 生成或续写方案 · `pepa_generate_campaign_plan` | `plans.write` | 从推广需求起草方案，信息不足时返回待回答问题，支持补充后继续。 |
-| 列出推广方案 · `pepa_list_campaign_plans` | `plans.read` | 查看当前市场可见的方案，以及哪些方案可通过 MCP 继续编辑。 |
-| 查看方案详情 · `pepa_get_campaign_plan` | `plans.read` | 用 plan_id 查询方案摘要、报价、阶段、版本和 Web 链接。 |
-| 编辑方案字段 · `pepa_update_campaign_plan` | `plans.write` | 凭方案版本更新通过 MCP 创建的方案，同步重算报价。 |
-| 生成网页确认链接 · `pepa_create_plan_checkout_handoff` | `plans.write` | 锁定当前方案快照和报价，生成短期 Web 确认链接。确认与支付在 Pepa 网页完成。 |
+| 工具 | 权限 | 市场 | 计费 | 用途 |
+| --- | --- | --- | --- | --- |
+| 生成或续写方案 · `pepa_generate_campaign_plan` | `plans.write` | CN / GLOBAL | 计费（异步） | 从推广需求起草方案，信息不足时返回待回答问题，支持带 `plan_id`/`revision` 续写。 |
+| 列出推广方案 · `pepa_list_campaign_plans` | `plans.read` | CN / GLOBAL | 免费 | 查看当前市场可见的方案列表，以及哪些方案可通过 MCP 继续编辑。 |
+| 查看方案详情 · `pepa_get_campaign_plan` | `plans.read` | CN / GLOBAL | 免费 | 用 `plan_id` 查询方案摘要、报价、阶段、版本与 Web 链接。 |
+| 编辑方案字段 · `pepa_update_campaign_plan` | `plans.write` | CN / GLOBAL | 免费 | 凭版本号 `revision` 更新通过 MCP 创建的方案字段并同步重算报价。 |
+| 生成网页确认链接 · `pepa_create_plan_checkout_handoff` | `plans.write` | CN / GLOBAL | 免费 | 锁定当前方案快照和报价，生成短期 Web 确认链接（最终确认与支付在网页完成）。 |
 
-### 跟进投放与效果
+### 跟进投放与效果（2 个）
 
-| 工具 | 权限 | 用途 |
-| --- | --- | --- |
-| 列出投放项目 · `pepa_list_campaigns` | `campaigns.read` | 查看当前市场下本人投放项目的预算、支出和执行进度。 |
-| 读取投放报告 · `pepa_get_campaign_report` | `campaigns.read` | 按项目查看任务进展、按日数据和作品发布记录。 |
+| 工具 | 权限 | 市场 | 计费 | 用途 |
+| --- | --- | --- | --- | --- |
+| 列出投放项目 · `pepa_list_campaigns` | `campaigns.read` | CN / GLOBAL | 免费 | 查看当前市场下本人投放项目的预算、支出和执行进度。 |
+| 读取投放报告 · `pepa_get_campaign_report` | `campaigns.read` | CN / GLOBAL | 免费 | 按 `campaign_id` 查看项目任务进展、按日活动统计与作品发布记录。 |
 
 ### 市场、任务和用量
 

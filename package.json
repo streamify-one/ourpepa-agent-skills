@@ -1,7 +1,20 @@
 {
   "name": "@ourpepa/agent-skills",
   "version": "0.2.0",
-  "description": "Generate Streamable HTTP connection settings for the hosted Pepa MCP service.",
+  "description": "Pepa MCP CLI and setup kit for 20 creator marketing tools (creator search, viral post research, brand profiles, campaign plans, and campaign reports) across China and Global markets.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pepa",
+    "ourpepa",
+    "agent-skills",
+    "creator-marketing",
+    "influencer-marketing",
+    "streamable-http",
+    "xiaohongshu",
+    "douyin",
+    "tiktok"
+  ],
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -19,6 +32,7 @@
     "access": "public"
   },
   "files": [
-    "bin/pepa-mcp.js"
+    "bin/pepa-mcp.js",
+    "README.md"
   ]
 }
