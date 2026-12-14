@@ -130,16 +130,41 @@
       </ol>
     </section>
     <section class="wrap section setup" id="setup" aria-labelledby="setup-title">
-      <div><h2 id="setup-title">安装与配置</h2><p>需要 Node.js 20 或更新版本。选择上方市场后，复制对应命令运行。</p></div>
+      <div>
+        <h2 id="setup-title">安装与配置</h2>
+        <p>选择接入端点后，直接复制给 AI 客户端自动安装，或复制端点 URL、终端命令手动配置。</p>
+        <fieldset class="markets setup-markets">
+          <legend>选择端点</legend>
+          <label><input type="radio" name="setup-market" value="auto" checked> 统一端点（推荐）</label>
+          <label><input type="radio" name="setup-market" value="cn"> 固定国内 CN</label>
+          <label><input type="radio" name="setup-market" value="global"> 固定海外 GLOBAL</label>
+        </fieldset>
+      </div>
       <div class="setup-body">
         <div class="command">
-          <div class="code-head"><span>在终端运行</span><button type="button" data-copy="install" hidden>复制命令</button></div>
+          <div class="code-head"><span>发给 AI 客户端自动安装（推荐）</span><button type="button" data-copy="ai-prompt" hidden>复制提示词</button></div>
+          <pre><code id="ai-prompt">请帮我安装并配置 Pepa MCP 远程服务器（Streamable HTTP），并保留我已有的其他 MCP 配置：
+{
+  "mcpServers": {
+    "pepa": {
+      "url": "https://ourpepa.com/api/mcp/customer/v1"
+    }
+  }
+}
+配置完成后，请调用 pepa_get_account_summary 帮我核对当前账号、可用市场与额度。</code></pre>
+        </div>
+        <div class="command">
+          <div class="code-head"><span>远程 MCP 端点 URL（Streamable HTTP）</span><button type="button" data-copy="endpoint-url" hidden>复制 URL</button></div>
+          <pre><code id="endpoint-url">https://ourpepa.com/api/mcp/customer/v1</code></pre>
+        </div>
+        <div class="command">
+          <div class="code-head"><span>在终端生成配置（可选，需 Node.js 20+）</span><button type="button" data-copy="install" hidden>复制命令</button></div>
           <pre><code id="install">npx --yes --package=@ourpepa/agent-skills@0.2.0 pepa-mcp</code></pre>
         </div>
         <ol>
-          <li>把生成的 URL 或 JSON 填入客户端的远程 MCP 设置。</li>
-          <li>服务开放后，按客户端提示完成 OAuth 授权，或在凭证设置中填写 Pepa API Key。</li>
-          <li>调用 <code>pepa_get_account_summary</code>，核对账号和市场。</li>
+          <li>直接把上方「发给 AI 客户端自动安装」的提示词粘贴到你的 AI 客户端（如 Claude Code、Cursor、Codex、Antigravity 等），或在客户端的远程 MCP 设置中手动填入端点 URL / JSON。</li>
+          <li>按客户端提示完成 OAuth 授权，或在凭证设置中填写 Pepa API Key。</li>
+          <li>调用 <code>pepa_get_account_summary</code>，核对账号、可用市场和额度。</li>
         </ol>
         <div class="resource-links"><a href="https://github.com/streamify-one/ourpepa-agent-skills#readme">完整接入文档 ↗</a><a href="https://www.npmjs.com/package/@ourpepa/agent-skills">npm 包 ↗</a></div>
       </div>

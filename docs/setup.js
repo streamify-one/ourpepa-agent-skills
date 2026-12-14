@@ -1,18 +1,34 @@
 const example = document.querySelector("#example");
+const aiPrompt = document.querySelector("#ai-prompt");
+const endpointUrl = document.querySelector("#endpoint-url");
 const command = document.querySelector("#install");
 const copyStatus = document.querySelector("#copy-status");
+const marketInputs = document.querySelectorAll('input[name="market"], input[name="setup-market"]');
 
 function updateMarket(market) {
   const base = "https://ourpepa.com/api/mcp/customer/v1";
   const fixed = market === "cn" || market === "global";
   const url = fixed ? `${base}/${market}` : base;
-  example.textContent = JSON.stringify({ mcpServers: { pepa: { url } } }, null, 2);
+  const json = JSON.stringify({ mcpServers: { pepa: { url } } }, null, 2);
+  example.textContent = json;
+  if (aiPrompt) {
+    aiPrompt.textContent =
+      "请帮我安装并配置 Pepa MCP 远程服务器（Streamable HTTP），并保留我已有的其他 MCP 配置：\n" +
+      json +
+      "\n配置完成后，请调用 pepa_get_account_summary 帮我核对当前账号、可用市场与额度。";
+  }
+  if (endpointUrl) {
+    endpointUrl.textContent = url;
+  }
   command.textContent = fixed
     ? `npx --yes --package=@ourpepa/agent-skills@0.2.0 pepa-mcp ${market}`
     : "npx --yes --package=@ourpepa/agent-skills@0.2.0 pepa-mcp";
+  for (const input of marketInputs) {
+    input.checked = input.value === market;
+  }
 }
 
-for (const input of document.querySelectorAll('input[name="market"]')) {
+for (const input of marketInputs) {
   input.addEventListener("change", () => {
     if (input.checked) updateMarket(input.value);
   });
