@@ -24,7 +24,7 @@
     <header class="catalog-intro">
       <p class="eyebrow">Pepa MCP</p>
       <h1>工具目录</h1>
-      <p class="lead">20 个已定义工具，涵盖投前调研、方案制作与投放跟进。</p>
+      <p class="lead">20 个已定义工具，涵盖投前调研、方案制作与投放跟进，每项均附一条可直接向 AI 提问的使用示例。</p>
       <p class="catalog-note">默认统一端点按对话自动区分国内（CN）与海外（GLOBAL）市场；实际可调用的工具取决于账号市场、授权范围及功能开关。</p>
     </header>
     <div class="catalog-controls" data-controls hidden>
@@ -63,18 +63,39 @@
             <div class="tool-heading"><h3>查看账户摘要</h3></div>
             <code class="tool-name">pepa_get_account_summary</code>
             <p>核对当前市场、授权权限、当日额度及计费模式。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制查看账户摘要使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>先帮我查一下当前 Pepa 账号的可用市场、已授权工具权限、当日剩余额度和计费模式，确认没问题再开始调研。</p>
+            </div>
             <p class="tool-scope">权限 <code>account.read</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>查看用量</h3></div>
             <code class="tool-name">pepa_list_usage</code>
             <p>按日期、工具和供应商查看 Token 与外部调用量。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制查看用量使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>统计一下我最近 7 天通过 Pepa MCP 调用各工具的次数、Token 和点数消耗，按工具分类列给我。</p>
+            </div>
             <p class="tool-scope">权限 <code>account.read</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>查询任务状态</h3></div>
             <code class="tool-name">pepa_get_job</code>
             <p>按 job_id 查询进度或结果。读取结果还需要发起工具对应的权限。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制查询任务状态使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>刚才发起的爆款调研任务返回了 job_id，帮我查询一下它现在跑完了没有；如果完成了，直接整理出结果。</p>
+            </div>
             <p class="tool-scope">权限 <code>jobs.read</code></p>
           </li>
         </ul>
@@ -87,24 +108,52 @@
             <div class="tool-heading"><h3>搜索库内创作者</h3></div>
             <code class="tool-name">pepa_search_creators</code>
             <p>根据自然语言需求搜索 Pepa 素人池，返回公开资料、汇总指标与 creator_ref。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制搜索库内创作者使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>帮我在 Pepa 素人池里找 10 位适合推通勤背包的小红书职场穿搭博主，粉丝 5 千到 5 万、互动率偏高，并附上推荐理由和 creator_ref。</p>
+            </div>
             <p class="tool-scope">权限 <code>creators.search</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>查看创作者池统计</h3></div>
             <code class="tool-name">pepa_creator_pool_stats</code>
             <p>按结构化条件查询规模与指标分位数，样本不足时限制展示。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制查看创作者池统计使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>在起草方案前，先帮我看看库内小红书「职场穿搭」类目、粉丝 1 万到 10 万的创作者大概有多少人，以及赞藏和互动率的中位数。</p>
+            </div>
             <p class="tool-scope">权限 <code>creators.search</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>查看创作者画像</h3></div>
             <code class="tool-name">pepa_get_creator_profile</code>
             <p>用 creator_ref 查看单个创作者的公开画像和汇总指标。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制查看创作者画像使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>刚才筛出来的第 1 位和第 3 位博主很符合预期，用他们的 creator_ref 帮我展开看看详细画像和历史互动表现，对比一下谁更合适。</p>
+            </div>
             <p class="tool-scope">权限 <code>creators.search</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>发现库外创作者</h3></div>
             <code class="tool-name">pepa_discover_creators</code>
             <p>按关键词和平台实时发现候选，返回 candidate_id 和公开汇总指标。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制发现库外创作者使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>我们要推一款便携意式咖啡机到北美，帮我在 TikTok 按「portable espresso」实时发现一批库外潜在创作者，整理粉丝量级和互动数据。</p>
+            </div>
             <p class="tool-scope">权限 <code>creators.discover</code></p>
           </li>
         </ul>
@@ -117,24 +166,52 @@
             <div class="tool-heading"><h3>查找热门作品</h3></div>
             <code class="tool-name">pepa_search_viral_posts</code>
             <p>在所选市场的平台按关键词找热门公开作品，返回作品特征、公开指标和调研记录。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制查找热门作品使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>帮我调研小红书近一个月「通勤背包」相关的热门公开笔记，挑出互动最高的 10 条，总结它们常用的封面风格和内容切入点。</p>
+            </div>
             <p class="tool-scope">权限 <code>viral.search</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>列出调研记录</h3></div>
             <code class="tool-name">pepa_list_research_runs</code>
             <p>查看此 MCP 凭证及其轮换前凭证发起的爆款调研记录。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制列出调研记录使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>列出我之前做过的所有爆款调研记录，帮我找到上周关于「防晒霜」的那次调研及其 run_id。</p>
+            </div>
             <p class="tool-scope">权限 <code>viral.search</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>查看调研详情</h3></div>
             <code class="tool-name">pepa_get_research_run</code>
             <p>用 run_id 回看作品、post_ref 及作品的拆解状态。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制查看调研详情使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>用上次调研的 run_id 调出那批热门作品列表，看看哪些已经拆解过，把还没拆解且点赞最高的前 3 条 post_ref 列出来。</p>
+            </div>
             <p class="tool-scope">权限 <code>viral.search</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>拆解热门作品</h3><span class="market-note">仅国内</span></div>
             <code class="tool-name">pepa_analyze_viral_post</code>
             <p>用 run_id 和 post_ref 拆解作品开头、结构、角度、卖点和可复用方法。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制拆解热门作品使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>用刚才的 run_id 和第 1 条爆款笔记的 post_ref 做深度拆解，提炼出它的黄金前 3 秒钩子、叙事结构、核心卖点表达和可复用的拍摄脚本模板。</p>
+            </div>
             <p class="tool-scope">权限 <code>viral.analyze</code></p>
           </li>
         </ul>
@@ -147,12 +224,26 @@
             <div class="tool-heading"><h3>查看品牌资料</h3></div>
             <code class="tool-name">pepa_list_brand_resources</code>
             <p>查看本市场品牌档案、可复用产品档案和已就绪的品牌素材。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制查看品牌资料使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>帮我看看当前市场下账号里已经建好哪些品牌档案、产品档案和可用素材，等会儿写推广方案时直接复用。</p>
+            </div>
             <p class="tool-scope">权限 <code>brand.read</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>保存产品档案</h3></div>
             <code class="tool-name">pepa_upsert_product_profile</code>
             <p>创建或更新产品名称、公开链接、卖点、目标受众等档案字段。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制保存产品档案使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>把我们新品「轻羽通勤双肩包」保存成产品档案：主打 680g 超轻防泼水、可装 16 寸电脑，面向 25–35 岁一线城市上班族，并附上官网商品链接。</p>
+            </div>
             <p class="tool-scope">权限 <code>brand.write</code></p>
           </li>
         </ul>
@@ -165,30 +256,65 @@
             <div class="tool-heading"><h3>生成或续写方案</h3></div>
             <code class="tool-name">pepa_generate_campaign_plan</code>
             <p>从推广需求起草方案，信息不足时返回待回答问题，支持补充后继续。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制生成或续写方案使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>基于刚才保存的「轻羽通勤双肩包」产品档案，帮我起草一份预算 3 万元、下个月上线的小红书新品种草方案；如果还缺交付要求或节奏信息，先向我确认。</p>
+            </div>
             <p class="tool-scope">权限 <code>plans.write</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>列出推广方案</h3></div>
             <code class="tool-name">pepa_list_campaign_plans</code>
             <p>查看当前市场可见的方案，以及哪些方案可通过 MCP 继续编辑。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制列出推广方案使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>列出当前市场下我所有可见的推广方案，标出各自的状态，以及哪些可以直接通过 MCP 继续修改。</p>
+            </div>
             <p class="tool-scope">权限 <code>plans.read</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>查看方案详情</h3></div>
             <code class="tool-name">pepa_get_campaign_plan</code>
             <p>用 plan_id 查询方案摘要、报价、阶段、版本和 Web 链接。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制查看方案详情使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>帮我查一下这个 plan_id 对应方案的完整摘要、分阶段排期、最新报价、当前版本号和 Pepa 网页查看链接。</p>
+            </div>
             <p class="tool-scope">权限 <code>plans.read</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>编辑方案字段</h3></div>
             <code class="tool-name">pepa_update_campaign_plan</code>
             <p>凭方案版本更新通过 MCP 创建的方案，同步重算报价。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制编辑方案字段使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>把这份方案的投放周期延长两周、达人数量从 20 位调整到 30 位，按当前 revision 更新方案并帮我重新核算报价。</p>
+            </div>
             <p class="tool-scope">权限 <code>plans.write</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>生成网页确认链接</h3></div>
             <code class="tool-name">pepa_create_plan_checkout_handoff</code>
             <p>锁定当前方案快照和报价，生成短期 Web 确认链接。确认与支付在 Pepa 网页完成。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制生成网页确认链接使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>这份方案的排期和报价我都核对好了，帮我锁定当前版本并生成一个 Pepa 网页确认链接，我去网页端完成最终确认和支付。</p>
+            </div>
             <p class="tool-scope">权限 <code>plans.write</code></p>
           </li>
         </ul>
@@ -201,12 +327,26 @@
             <div class="tool-heading"><h3>列出投放项目</h3></div>
             <code class="tool-name">pepa_list_campaigns</code>
             <p>查看当前市场下本人投放项目的预算、支出和执行进度。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制列出投放项目使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>帮我列出当前市场所有正在进行中的投放项目，整理每个项目的总预算、已消耗金额和当前履约进度。</p>
+            </div>
             <p class="tool-scope">权限 <code>campaigns.read</code></p>
           </li>
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>读取投放报告</h3></div>
             <code class="tool-name">pepa_get_campaign_report</code>
             <p>按项目查看任务进展、按日数据和作品发布记录。</p>
+            <div class="tool-example">
+              <div class="tool-example-head">
+                <span class="tool-example-label">使用示例</span>
+                <button type="button" class="copy-example" data-copy-example hidden aria-label="复制读取投放报告使用示例">复制示例</button>
+              </div>
+              <p class="tool-example-text" data-example-text>读取「双十一新品种草」项目的投放报告，汇总目前已完成发布的笔记数量、近 7 天按日互动趋势以及表现最好的几条作品。</p>
+            </div>
             <p class="tool-scope">权限 <code>campaigns.read</code></p>
           </li>
         </ul>
@@ -216,5 +356,6 @@
     <span>Pepa Agent Skills · MIT</span>
     <a href="https://github.com/streamify-one/ourpepa-agent-skills#20-个已定义工具">查看 README ↗</a>
   </footer>
+  <p id="copy-status" class="sr-only" role="status"></p>
 </body>
 </html>

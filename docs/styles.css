@@ -96,11 +96,19 @@ details p { padding-bottom: .4rem; }
 .tool-group { border-top: 1px solid var(--line); padding-block: 1.7rem 2rem; scroll-margin-top: 1rem; }
 .tool-group > p { color: var(--muted); margin: .45rem 0 .9rem; }
 .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; gap: .65rem; }
-.tool-entry { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 1rem; }
+.tool-entry { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 1rem; }
 .tool-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
 .tool-name { display: block; margin-top: .25rem; color: var(--pink); font-size: .86rem; overflow-wrap: anywhere; }
-.tool-entry p { margin: .55rem 0 0; }
-.tool-entry .tool-scope { color: var(--muted); font-size: .85rem; }
+.tool-entry > p { margin: .55rem 0 0; }
+.tool-example { margin-top: .75rem; padding: .65rem .75rem; border: 1px solid #eedde4; border-left: 3px solid var(--pink); border-radius: 9px; background: #faf3f6; }
+.tool-example-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .3rem; }
+.tool-example-label { font-size: .78rem; font-weight: 700; color: #65233f; }
+.copy-example { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: .15rem .5rem; min-height: 28px; font-size: .78rem; line-height: 1.2; cursor: pointer; }
+.copy-example:hover { border-color: var(--pink); color: var(--pink); }
+.tool-example-text { margin: 0; font-size: .88rem; line-height: 1.55; color: var(--ink); }
+.tool-example-text::before { content: "「"; color: var(--muted); }
+.tool-example-text::after { content: "」"; color: var(--muted); }
+.tool-entry .tool-scope { margin-top: auto; padding-top: .7rem; color: var(--muted); font-size: .85rem; }
 .market-note { border-radius: 6px; background: #f6e8ee; color: #65233f; font-size: .8rem; padding: .08rem .4rem; }
 .catalog-controls[hidden], .tool-group[hidden], .tool-entry[hidden], #tools-empty[hidden] { display: none; }
 @media (max-width: 620px) {
