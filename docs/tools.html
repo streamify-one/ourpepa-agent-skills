@@ -250,18 +250,18 @@
       </section>
       <section id="plans" class="tool-group" data-tool-group aria-labelledby="plans-title">
         <h2 id="plans-title">起草与核对方案</h2>
-        <p>生成或续写方案、核对报价，最后回到 Pepa 确认。</p>
+        <p>支持一句话或商品链接快速出方案，也支持完整交互起草、续写与核对报价，最后回到 Pepa 确认。</p>
         <ul class="tool-grid">
           <li class="tool-entry" data-tool>
-            <div class="tool-heading"><h3>生成或续写方案</h3></div>
+            <div class="tool-heading"><h3>生成或续写方案</h3><span class="market-note">支持快速出方案</span></div>
             <code class="tool-name">pepa_generate_campaign_plan</code>
-            <p>从推广需求起草方案，信息不足时返回待回答问题，支持补充后继续。</p>
+            <p>从推广需求起草或续写方案。传 generation_mode: "quick" 可凭一句话、商品链接或产品档案快速产出含卖点、人群与 1–3 条故事线的草稿预览；后续省略该参数带 plan_id、revision 与 preview_selection 续接采用。</p>
             <div class="tool-example">
               <div class="tool-example-head">
                 <span class="tool-example-label">使用示例</span>
                 <button type="button" class="copy-example" data-copy-example hidden aria-label="复制生成或续写方案使用示例">复制示例</button>
               </div>
-              <p class="tool-example-text" data-example-text>基于刚才保存的「轻羽通勤双肩包」产品档案，帮我起草一份预算 3 万元、下个月上线的小红书新品种草方案；如果还缺交付要求或节奏信息，先向我确认。</p>
+              <p class="tool-example-text" data-example-text>这个新品商品链接帮我快速出一版推广方案，先给出产品卖点、推荐平台和 2–3 条小红书故事线方向，我选定方向后再补充预算和排期。</p>
             </div>
             <p class="tool-scope">权限 <code>plans.write</code></p>
           </li>
@@ -281,7 +281,7 @@
           <li class="tool-entry" data-tool>
             <div class="tool-heading"><h3>查看方案详情</h3></div>
             <code class="tool-name">pepa_get_campaign_plan</code>
-            <p>用 plan_id 查询方案摘要、报价、阶段、版本和 Web 链接。</p>
+            <p>用 plan_id 查询方案摘要、快速预览快照、调研参考、报价、阶段、版本和 Web 链接。</p>
             <div class="tool-example">
               <div class="tool-example-head">
                 <span class="tool-example-label">使用示例</span>

@@ -49,9 +49,9 @@ Pepa Agent Skills 是 Pepa 拍吧面向 AI 客户端的接入工具。公开发�
 
 | 工具 | 权限 | 市场 | 计费 | 用途 |
 | --- | --- | --- | --- | --- |
-| 生成或续写方案 · `pepa_generate_campaign_plan` | `plans.write` | CN / GLOBAL | 计费（异步） | 从推广需求起草方案，信息不足时返回待回答问题，支持带 `plan_id`/`revision` 续写。 |
+| 生成或续写方案 · `pepa_generate_campaign_plan` | `plans.write` | CN / GLOBAL | 计费（异步） | 从推广需求起草或续写方案；支持 `generation_mode: "quick"` 快速出可审阅草稿（含卖点、人群与 1–3 条故事线），续接时省略该参数并带 `plan_id`/`revision`（可选 `preview_selection` 采用方向）。 |
 | 列出推广方案 · `pepa_list_campaign_plans` | `plans.read` | CN / GLOBAL | 免费 | 查看当前市场可见的方案列表，以及哪些方案可通过 MCP 继续编辑。 |
-| 查看方案详情 · `pepa_get_campaign_plan` | `plans.read` | CN / GLOBAL | 免费 | 用 `plan_id` 查询方案摘要、报价、阶段、版本与 Web 链接。 |
+| 查看方案详情 · `pepa_get_campaign_plan` | `plans.read` | CN / GLOBAL | 免费 | 用 `plan_id` 查询方案摘要、当前快速预览快照、调研参考、报价、阶段、版本与 Web 链接。 |
 | 编辑方案字段 · `pepa_update_campaign_plan` | `plans.write` | CN / GLOBAL | 免费 | 凭版本号 `revision` 更新通过 MCP 创建的方案字段并同步重算报价。 |
 | 生成网页确认链接 · `pepa_create_plan_checkout_handoff` | `plans.write` | CN / GLOBAL | 免费 | 锁定当前方案快照和报价，生成短期 Web 确认链接（最终确认与支付在网页完成）。 |
 
@@ -66,6 +66,7 @@ Pepa Agent Skills 是 Pepa 拍吧面向 AI 客户端的接入工具。公开发�
 
 - **市场与平台** · 爆款检索和库外发现的国内平台为小红书、抖音，海外平台为 TikTok、Instagram、X、Reddit。单条爆款作品拆解仅支持国内市场。
 - **异步任务** · 检索爆款、拆解作品和生成方案可能返回 `running`。保留 `job_id`，按 `poll_after_seconds` 查询；出现 `needs_input` 时按提示补充信息，续写方案使用 `plan_id` 和 `revision`。
+- **快速出方案（`generation_mode: "quick"`）** · 在 `pepa_generate_campaign_plan` 中传入 `generation_mode: "quick"` 与 `request_id`，仅需提供一段需求（`brief`）、一个公开商品链接或产品档案（`product_id` / `product`）三者之一，即可先产出可审阅草稿预览（`preview`，含产品理解、卖点与出处、推荐人群、推荐平台与形式、1–3 条故事线及档位建议；明确素材直发时提供发布切入点与素材建议）。审阅后采用故事线、补充预算或确认理解时，**省略 `generation_mode`**，带 `plan_id`、`revision` 与可选 `preview_selection`（`{ preview_revision, storyline_id }`）回到原续接路径，且采用已有方向免收生成费。网络重试复用原 `request_id`；若因资料不足未产出预览，不扣费且可在同一草稿补料重试。该能力按市场/账号灰度开放。
 - **计费** · 先看账户摘要中的 `billing_mode`。在启用实扣的市场，库内创作者搜索、库外发现、爆款检索、作品拆解和方案生成可能消耗 AI 点数。库外发现有独立计费规则。
 
 ## 安装与运行
@@ -125,15 +126,50 @@ Claude Desktop 一类客户端可以从远程连接器界面添加 URL。Codex�
 
 | 任务 | 推荐调用顺序 |
 | --- | --- |
+| 快速出推广方案（一句话或商品链接） | `pepa_generate_campaign_plan`（`generation_mode: "quick"`，`request_id`）→ 如返回 `running` 用 `pepa_get_job` 轮询 → 审阅 `preview` 中的卖点与 1–3 条故事线 → 省略 `generation_mode` 带 `plan_id`、`revision` 与 `preview_selection` 续接采用 → `pepa_create_plan_checkout_handoff` 生成网页确认链接。 |
 | 围绕新品做投前调研 | `pepa_get_account_summary` → `pepa_search_creators` → `pepa_search_viral_posts`。检索尚未完成时，用 `pepa_get_job` 查询结果。 |
 | 从产品资料起草方案 | `pepa_list_brand_resources` → `pepa_generate_campaign_plan` → `pepa_get_campaign_plan`。核对方案后，可用 `pepa_create_plan_checkout_handoff` 生成网页确认链接。 |
 | 查本市场的投放进度 | `pepa_list_campaigns` → `pepa_get_campaign_report`。用列表返回的 `campaign_id` 查询指定项目。 |
 
 也可以直接在 AI 客户端描述目标。
 
+- 这个商品链接帮我快速出一版推广方案，先看卖点拆解和 2–3 条小红书故事线方向，选定后再补预算和排期。
 - 为一款通勤背包找适合做职场穿搭的素人创作者，列出筛选理由。
 - 调研近一个月与通勤背包相关的热门内容，归纳常见开头和拍摄场景。
 - 为通勤背包起草一份新品推广方案。缺少预算、地区或交付时间时，先向我确认。
+
+### 快速出方案调用示例
+
+首次发起快速出方案（传入 `generation_mode: "quick"` 与 `request_id`，`brief`、`product_id`、`product` 至少提供其一）：
+
+```json
+{
+  "generation_mode": "quick",
+  "market": "CN",
+  "brief": "给这个商品先出一版推广草稿：https://shop.example.com/commuter-coffee-maker",
+  "request_id": "quick-coffee-001"
+}
+```
+
+若返回 `running`，按 `poll_after_seconds` 调用 `pepa_get_job` 轮询，拿到 `needs_input` 与 `preview`（含 `preview.revision` 与 `storylines`）。客户选定方向并补充条件后，**省略 `generation_mode`**，用最新 `plan_id`、`revision` 和 `preview_selection` 续接：
+
+```json
+{
+  "market": "CN",
+  "plan_id": "<plan_id>",
+  "revision": 2,
+  "preview_selection": {
+    "preview_revision": 2,
+    "storyline_id": "direction-2"
+  },
+  "brief": "用第二个方向，做小红书视频，预算 3000 元。",
+  "platforms": ["xiaohongshu"],
+  "budget": { "amount": 3000, "currency": "CNY" },
+  "request_id": "quick-coffee-adopt-001"
+}
+```
+
+采用成功后会返回 `applied_storyline` 与新版本号，也可随时打开 `web_url` 在 Pepa 网页原会话中继续编辑；条件齐备后调用 `pepa_create_plan_checkout_handoff` 生成网页确认链接。
 
 ## 常见问题
 
